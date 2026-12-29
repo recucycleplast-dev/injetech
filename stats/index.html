@@ -1,0 +1,68 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';font-src 'self';img-src 'self';manifest-src 'self';connect-src https://ubxgospzvwhjnhfoxstv.supabase.co;base-uri 'none';form-action 'none'">
+<title>INJETECH Statistiques</title><meta name="theme-color" content="#0c1430"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="INJE Stats"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png"><link rel="manifest" href="manifest.json">
+<style>
+@font-face{font-family:S;font-weight:600;src:url(s6.woff2)}@font-face{font-family:S;font-weight:700;src:url(s7.woff2)}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}html{background:#0c1430;-webkit-text-size-adjust:100%}
+body{max-width:520px;margin:auto;min-height:100vh;color:#fff;font:600 17px S,system-ui,sans-serif;padding:calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 28px)}
+button,input{font:inherit;color:inherit;border:0;background:none;-webkit-tap-highlight-color:transparent}button{cursor:pointer}:focus-visible{outline:2px solid #9dbaff;outline-offset:2px}
+.h{display:flex;justify-content:space-between;align-items:center}.h button{text-align:right;color:#a9b6de;font-size:14px;line-height:1.35;padding:8px 0 8px 12px;min-height:44px}
+.f{display:flex;background:#16214a;border-radius:11px;padding:3px;margin:16px 0 18px}.f button{flex:1;height:40px;color:#b7c3e8;font-size:15px;border-radius:9px;padding:0}.f [aria-pressed=true]{background:#fff;color:#0c1430}
+.t{display:flex;border-bottom:1px solid #26345f;padding-bottom:16px}.t div{flex:1}.t b{font-weight:700;font-size:58px;line-height:1;display:block}.t span{color:#b7c3e8;font-size:16px}.t div+div{border-left:1px solid #26345f;padding-left:20px}
+h2{font-weight:700;font-size:18px;margin:20px 0 8px}
+.g{display:flex;height:142px}.g button{flex:1;min-width:0;height:100%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}.g b{width:62%;max-width:22px;background:#6f9bff;border-radius:4px 4px 0 0}.g i{font-style:normal;font-size:15px;line-height:20px;height:20px;white-space:nowrap}.g span{border-top:1px solid #3a497a;width:100%;height:25px;text-align:center;color:#a9b6de;font-size:14px;padding-top:4px;white-space:nowrap;overflow:visible;display:flex;justify-content:center}
+.s{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;height:31px}.s b{display:block;height:12px;background:#6f9bff;border-radius:0 4px 4px 0}em{font-style:normal;font-weight:700;text-align:right}
+.k{display:flex;justify-content:space-between;min-height:40px;align-items:center;border-bottom:1px solid #1d2a54}
+.m{color:#ffd0d3;background:#4a1a2a;border-radius:9px;padding:11px 13px;margin:14px 0;font-size:16px;line-height:1.35}.vide{color:#a9b6de;font-size:16px;line-height:1.4;padding:6px 0}
+.d{display:block;margin:22px auto 0;color:#a9b6de;font-size:15px;min-height:44px;padding:0 16px}
+form{margin-top:16vh}form h1{font-weight:700;font-size:30px;margin:22px 0 6px}form p{color:#b7c3e8;line-height:1.4;margin-bottom:20px}label{display:block;font-size:15px;color:#b7c3e8;margin:14px 0 6px}input{width:100%;height:50px;border-radius:10px;background:#16214a;border:1px solid #3a497a;padding:0 14px;font-size:17px}form .e{width:100%;height:52px;border-radius:10px;background:#d71c26;font-weight:700;font-size:18px;margin-top:22px}.e:disabled{opacity:.6}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="l" viewBox="0 0 525 230"><rect width="230" height="230" rx="24" fill="#d71c26"/><path d="M87 27H176Q202 27 202 53V176Q202 202 176 202H54Q28 202 28 176V77" fill="none" stroke="#08080a" stroke-width="14"/><text x="115" y="158" text-anchor="middle" font-family="Open Sans,Helvetica,Arial" font-weight="800" font-size="108" fill="#08080a">iN</text><rect x="229" y="155" width="296" height="75" fill="#08080a"/><text x="253" y="210" font-family="Open Sans,Helvetica,Arial" font-weight="700" font-size="52" fill="#fff">jeTech</text></symbol></svg>
+<form id="cx" hidden><svg width="150" height="66" role="img" aria-label="INJETECH"><use href="#l"/></svg><h1>Statistiques</h1><p>Connecte-toi avec le même compte que l’appli INJESOFT.</p>
+<label for="em">E-mail</label><input id="em" name="email" type="email" autocomplete="username" autocapitalize="none" required><label for="mp">Mot de passe</label><input id="mp" name="password" type="password" autocomplete="current-password" required><div class="m" id="ce" role="alert" hidden></div><button class="e" id="cb">Se connecter</button></form>
+<main id="ap" hidden><div class="h"><svg width="104" height="46" role="img" aria-label="INJETECH"><use href="#l"/></svg><button id="maj" aria-label="Actualiser les chiffres">Statistiques vitrine<br><span id="hr">Chargement…</span></button></div>
+<div class="f" id="per"><button data-j="1">Aujourd’hui</button><button data-j="7">7 jours</button><button data-j="30">30 jours</button><button data-j="0">Tout</button></div>
+<div class="m" id="er" role="alert" hidden></div>
+<div id="co" hidden><div class="t"><div><b id="sc"></b><span id="scl"></span></div><div><b id="vi"></b><span>visites en tout</span></div></div>
+<h2 id="gt"></h2><div class="g" id="gr"></div><h2>D’où viennent les visites</h2><div id="so"></div><h2>Ce qu’ils ont fait ensuite</h2><div id="ac"></div></div>
+<button class="d" id="dx">Se déconnecter</button></main>
+<script>
+'use strict';
+const U='https://ubxgospzvwhjnhfoxstv.supabase.co',CLE='sb_publishable_5MiseOlCOUqdpwyxG53jfw_MdLmoK66',NOM='injetech_stats_session',$=i=>document.getElementById(i);
+let ses=null,jours=7,tour=0;try{ses=JSON.parse(localStorage.getItem(NOM))}catch(e){}
+const garder=s=>{ses=s;try{s?localStorage.setItem(NOM,JSON.stringify(s)):localStorage.removeItem(NOM)}catch(e){}};
+const poste=(c,corps,jeton)=>fetch(U+c,{method:'POST',headers:{apikey:CLE,'Content-Type':'application/json',...(jeton?{Authorization:'Bearer '+jeton}:{})},body:JSON.stringify(corps||{})});
+const voir=s=>{$('cx').hidden=s!=='cx';$('ap').hidden=s!=='ap'};
+const recu=j=>garder({a:j.access_token,r:j.refresh_token,f:Date.now()+(j.expires_in||3600)*1000});
+class Fin extends Error{}
+let enCours=null;
+const renouveler=()=>enCours||(enCours=(async()=>{const r=await poste('/auth/v1/token?grant_type=refresh_token',{refresh_token:ses.r});if(r.status>=400&&r.status<500&&r.status!==429)throw new Fin();if(!r.ok)throw Error();recu(await r.json())})().finally(()=>enCours=null));
+async function lire(j){if(Date.now()>ses.f-60000)await renouveler();const q=()=>poste('/rest/v1/rpc/stats_vitrine',{p_jours:j||null},ses.a);let r=await q();if(r.status===401){await renouveler();r=await q()}if(!r.ok)throw Error();return r.json()}
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},nb=n=>n.toLocaleString('fr-FR');
+const JR=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],MO=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+const SO={etiquette:'Étiquette',facebook:'Facebook',instagram:'Instagram',carte:'Carte de visite',camion:'Camion',direct:'Lien direct'},AC={appel_1:'Appui sur 0556 35 14 82',appel_2:'Appui sur 0560 95 29 43',facebook:'Ouverture de Facebook',instagram:'Ouverture d’Instagram'};
+function dessiner(d,j){
+ $('sc').textContent=nb(d.scans);$('scl').textContent=d.scans>1?'scans d’étiquette':'scan d’étiquette';$('vi').textContent=nb(d.visites);
+ $('gt').textContent=j===1?'Visites dans la journée':j?'Visites par jour':'Visites par mois';
+ const g=$('gr'),L=d.serie,mx=Math.max(1,...L.map(x=>x.n)),haut=L.findIndex(x=>x.n===mx);g.replaceChildren();
+ L.forEach((x,i)=>{const D=new Date(x.d),der=i===L.length-1,b=el('button'),v=el('i'),ba=el('b');
+  const cas=j===1?D.getHours()+' h':j===7?(der?'Auj.':JR[D.getDay()]):j?(der?'Auj.':(L.length-1-i)%7===0?D.getDate()+'/'+(D.getMonth()+1):''):(L.length<=12||(L.length-1-i)%3===0?MO[D.getMonth()]:'');
+  const long=j===1?'de '+D.getHours()+' h à '+(D.getHours()+3)+' h':j?D.getDate()+' '+MO[D.getMonth()]:MO[D.getMonth()]+' '+D.getFullYear();
+  ba.style.height=(x.n?Math.max(3,x.n/mx*94):0)+'px';b.append(v,ba,el('span','',cas));b.setAttribute('aria-label',long+' : '+x.n+(x.n>1?' visites':' visite'));
+  b.onclick=()=>{[...g.children].forEach(c=>c.firstChild.textContent='');v.textContent=nb(x.n);$('gt').textContent=long[0].toUpperCase()+long.slice(1)+' : '+x.n+(x.n>1?' visites':' visite')};
+  if(d.visites&&i===haut)v.textContent=nb(x.n);g.append(b)});
+ const s=$('so');s.replaceChildren();const ent=Object.entries(d.sources).sort((a,b)=>b[1]-a[1]);
+ if(!ent.length)s.append(el('div','vide','Aucune visite sur cette période.'));
+ ent.forEach(([k,n])=>{const l=el('div','s'),z=el('div'),b=el('b');b.style.width=Math.max(2,n/ent[0][1]*100)+'%';z.append(b);l.append(el('span','',SO[k]||k),z,el('em','',nb(n)));s.append(l)});
+ const a=$('ac');a.replaceChildren();Object.entries(AC).forEach(([k,t])=>{const l=el('div','k');l.append(el('span','',t),el('em','',nb(d.actions[k]||0)));a.append(l)});
+ $('co').hidden=false;$('er').hidden=true;const h=new Date();$('hr').textContent='Mise à jour à '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')}
+async function charger(){if(!ses)return voir('cx');voir('ap');[...$('per').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.j===jours));const n=++tour,j=jours;$('hr').textContent='Chargement…';
+ try{const d=await lire(j);if(n===tour&&ses)dessiner(d,j)}catch(e){if(n!==tour)return;if(e instanceof Fin){garder(null);return voir('cx')}$('hr').textContent='Pas à jour';$('co').hidden=true;$('er').textContent='Les chiffres ne se chargent pas. Vérifie ta connexion Internet, puis touche « Statistiques vitrine » en haut pour réessayer.';$('er').hidden=false}}
+$('per').onclick=e=>{const b=e.target.closest('[data-j]');if(b){jours=+b.dataset.j;charger()}};$('maj').onclick=charger;
+$('dx').onclick=()=>{const a=ses&&ses.a;tour++;garder(null);$('co').hidden=true;voir('cx');if(a)poste('/auth/v1/logout?scope=local',{},a).catch(()=>{})};
+$('cx').onsubmit=async e=>{e.preventDefault();$('ce').hidden=true;$('cb').disabled=true;let m='';
+ try{const r=await poste('/auth/v1/token?grant_type=password',{email:$('em').value.trim(),password:$('mp').value});if(r.ok){recu(await r.json());$('mp').value='';charger()}else m=r.status===429?'Trop d’essais. Attends quelques minutes, puis recommence.':r.status<500?'E-mail ou mot de passe incorrect.':'Le serveur ne répond pas. Réessaie dans un moment.'}catch(x){m='Pas de connexion Internet. Réessaie.'}
+ $('cb').disabled=false;if(m){$('ce').textContent=m;$('ce').hidden=false}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ses)charger()});charger();
+</script></body></html>
