@@ -16,24 +16,35 @@ h2{font-weight:700;font-size:18px;margin:20px 0 8px}
 .k{display:flex;justify-content:space-between;min-height:40px;align-items:center;border-bottom:1px solid #1d2a54}
 .m{color:#ffd0d3;background:#4a1a2a;border-radius:9px;padding:11px 13px;margin:14px 0;font-size:16px;line-height:1.35}.vide{color:#a9b6de;font-size:16px;line-height:1.4;padding:6px 0}
 .d{display:block;margin:22px auto 0;color:#a9b6de;font-size:15px;min-height:44px;padding:0 16px}
-form{margin-top:16vh}form h1{font-weight:700;font-size:30px;margin:22px 0 6px}form p{color:#b7c3e8;line-height:1.4;margin-bottom:20px}label{display:block;font-size:15px;color:#b7c3e8;margin:14px 0 6px}input{width:100%;height:50px;border-radius:10px;background:#16214a;border:1px solid #3a497a;padding:0 14px;font-size:17px}form .e{width:100%;height:52px;border-radius:10px;background:#d71c26;font-weight:700;font-size:18px;margin-top:22px}.e:disabled{opacity:.6}
+form,#vr{margin-top:16vh}form h1,#vr h1{font-weight:700;font-size:30px;margin:22px 0 6px}form p,#vr p{color:#b7c3e8;line-height:1.4;margin-bottom:20px}label{display:block;font-size:15px;color:#b7c3e8;margin:14px 0 6px}input{width:100%;height:50px;border-radius:10px;background:#16214a;border:1px solid #3a497a;padding:0 14px;font-size:17px}.e{width:100%;height:52px;border-radius:10px;background:#d71c26;font-weight:700;font-size:18px;margin-top:22px}.e:disabled{opacity:.6}.fi{display:flex;align-items:center;gap:12px;background:#16214a;border-radius:11px;padding:10px 10px 10px 14px;margin-top:14px;line-height:1.3;font-size:16px}.fi span{flex:1}.fi button{background:#fff;color:#0c1430;border-radius:9px;height:44px;padding:0 16px;font-weight:700}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="l" viewBox="0 0 525 230"><rect width="230" height="230" rx="24" fill="#d71c26"/><path d="M87 27H176Q202 27 202 53V176Q202 202 176 202H54Q28 202 28 176V77" fill="none" stroke="#08080a" stroke-width="14"/><text x="115" y="158" text-anchor="middle" font-family="Open Sans,Helvetica,Arial" font-weight="800" font-size="108" fill="#08080a">iN</text><rect x="229" y="155" width="296" height="75" fill="#08080a"/><text x="253" y="210" font-family="Open Sans,Helvetica,Arial" font-weight="700" font-size="52" fill="#fff">jeTech</text></symbol></svg>
 <form id="cx" hidden><svg width="150" height="66" role="img" aria-label="INJETECH"><use href="#l"/></svg><h1>Statistiques</h1><p>Connecte-toi avec le même compte que l’appli INJESOFT.</p>
 <label for="em">E-mail</label><input id="em" name="email" type="email" autocomplete="username" autocapitalize="none" required><label for="mp">Mot de passe</label><input id="mp" name="password" type="password" autocomplete="current-password" required><div class="m" id="ce" role="alert" hidden></div><button class="e" id="cb">Se connecter</button></form>
+<section id="vr" hidden><svg width="150" height="66" role="img" aria-label="INJETECH"><use href="#l"/></svg><h1>Statistiques</h1><p>L’application est verrouillée.</p><div class="m" id="ve" role="alert" hidden></div><button class="e" id="vo">Ouvrir avec Face ID</button><button class="d" id="vm">Utiliser le mot de passe</button></section>
 <main id="ap" hidden><div class="h"><svg width="104" height="46" role="img" aria-label="INJETECH"><use href="#l"/></svg><button id="maj" aria-label="Actualiser les chiffres">Statistiques vitrine<br><span id="hr">Chargement…</span></button></div>
+<div class="fi" id="fa" hidden><span id="ft">Protéger l’ouverture avec Face ID ?</span><button id="fb">Activer</button></div>
 <div class="f" id="per"><button data-j="1">Aujourd’hui</button><button data-j="7">7 jours</button><button data-j="30">30 jours</button><button data-j="0">Tout</button></div>
 <div class="m" id="er" role="alert" hidden></div>
 <div id="co" hidden><div class="t"><div><b id="sc"></b><span id="scl"></span></div><div><b id="vi"></b><span>visites en tout</span></div></div>
 <h2 id="gt"></h2><div class="g" id="gr"></div><h2>D’où viennent les visites</h2><div id="so"></div><h2>Ce qu’ils ont fait ensuite</h2><div id="ac"></div></div>
-<button class="d" id="dx">Se déconnecter</button></main>
+<button class="d" id="fx" hidden>Désactiver Face ID</button><button class="d" id="dx" style="margin-top:8px">Se déconnecter</button></main>
 <script>
 'use strict';
 const U='https://ubxgospzvwhjnhfoxstv.supabase.co',CLE='sb_publishable_5MiseOlCOUqdpwyxG53jfw_MdLmoK66',NOM='injetech_stats_session',$=i=>document.getElementById(i);
 let ses=null,jours=7,tour=0;try{ses=JSON.parse(localStorage.getItem(NOM))}catch(e){}
 const garder=s=>{ses=s;try{s?localStorage.setItem(NOM,JSON.stringify(s)):localStorage.removeItem(NOM)}catch(e){}};
 const poste=(c,corps,jeton)=>fetch(U+c,{method:'POST',headers:{apikey:CLE,'Content-Type':'application/json',...(jeton?{Authorization:'Bearer '+jeton}:{})},body:JSON.stringify(corps||{})});
-const voir=s=>{$('cx').hidden=s!=='cx';$('ap').hidden=s!=='ap'};
+const voir=s=>{for(const x of['cx','vr','ap'])$(x).hidden=s!==x};
+// Verrou Face ID : bloque l'ouverture sur ce téléphone. La vraie protection des chiffres reste le compte (règles de la base).
+const VER='injetech_stats_faceid',al=n=>crypto.getRandomValues(new Uint8Array(n)),b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),oct=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+let cle=null,ouvert=false,face=false,parti=0,dispo=false;try{cle=localStorage.getItem(VER)}catch(e){}
+const poserCle=k=>{cle=k;try{k?localStorage.setItem(VER,k):localStorage.removeItem(VER)}catch(e){}};
+const boutons=()=>{$('fa').hidden=!dispo||!!cle;$('fx').hidden=!cle};
+if(window.PublicKeyCredential)PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(v=>{dispo=v;boutons()}).catch(()=>{});
+async function activer(){if(face)return;face=true;$('fb').disabled=true;try{const c=await navigator.credentials.create({publicKey:{challenge:al(32),rp:{name:'INJETECH Statistiques'},user:{id:al(16),name:'INJETECH Statistiques',displayName:'INJETECH Statistiques'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});poserCle(b64(c.rawId));ouvert=true;boutons()}catch(e){$('ft').textContent='Face ID n’a pas été activé. Tu peux réessayer.'}finally{face=false;$('fb').disabled=false}}
+async function deverrouiller(auto){if(face)return;face=true;$('ve').hidden=true;try{const c=await navigator.credentials.get({publicKey:{challenge:al(32),allowCredentials:[{type:'public-key',id:oct(cle),transports:['internal']}],userVerification:'required',timeout:60000}});if(!c||!(new Uint8Array(c.response.authenticatorData)[32]&4))throw Error();ouvert=true;charger()}catch(e){if(!auto){$('ve').textContent='Face ID n’a pas marché. Réessaie, ou utilise ton mot de passe.';$('ve').hidden=false}}finally{face=false}}
+const verrouiller=()=>{ouvert=false;$('co').hidden=true;$('ve').hidden=true;voir('vr')};
 const recu=j=>garder({a:j.access_token,r:j.refresh_token,f:Date.now()+(j.expires_in||3600)*1000});
 class Fin extends Error{}
 let enCours=null;
@@ -57,12 +68,13 @@ function dessiner(d,j){
  ent.forEach(([k,n])=>{const l=el('div','s'),z=el('div'),b=el('b');b.style.width=Math.max(2,n/ent[0][1]*100)+'%';z.append(b);l.append(el('span','',SO[k]||k),z,el('em','',nb(n)));s.append(l)});
  const a=$('ac');a.replaceChildren();Object.entries(AC).forEach(([k,t])=>{const l=el('div','k');l.append(el('span','',t),el('em','',nb(d.actions[k]||0)));a.append(l)});
  $('co').hidden=false;$('er').hidden=true;const h=new Date();$('hr').textContent='Mise à jour à '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')}
-async function charger(){if(!ses)return voir('cx');voir('ap');[...$('per').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.j===jours));const n=++tour,j=jours;$('hr').textContent='Chargement…';
- try{const d=await lire(j);if(n===tour&&ses)dessiner(d,j)}catch(e){if(n!==tour)return;if(e instanceof Fin){garder(null);return voir('cx')}$('hr').textContent='Pas à jour';$('co').hidden=true;$('er').textContent='Les chiffres ne se chargent pas. Vérifie ta connexion Internet, puis touche « Statistiques vitrine » en haut pour réessayer.';$('er').hidden=false}}
+async function charger(){if(!ses)return voir('cx');if(cle&&!ouvert){verrouiller();return deverrouiller(true)}voir('ap');boutons();[...$('per').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.j===jours));const n=++tour,j=jours;$('hr').textContent='Chargement…';
+ try{const d=await lire(j);if(n===tour&&ses)dessiner(d,j)}catch(e){if(n!==tour)return;if(e instanceof Fin){garder(null);poserCle(null);return voir('cx')}$('hr').textContent='Pas à jour';$('co').hidden=true;$('er').textContent='Les chiffres ne se chargent pas. Vérifie ta connexion Internet, puis touche « Statistiques vitrine » en haut pour réessayer.';$('er').hidden=false}}
 $('per').onclick=e=>{const b=e.target.closest('[data-j]');if(b){jours=+b.dataset.j;charger()}};$('maj').onclick=charger;
-$('dx').onclick=()=>{const a=ses&&ses.a;tour++;garder(null);$('co').hidden=true;voir('cx');if(a)poste('/auth/v1/logout?scope=local',{},a).catch(()=>{})};
+$('dx').onclick=()=>{const a=ses&&ses.a;tour++;garder(null);poserCle(null);ouvert=false;$('co').hidden=true;voir('cx');if(a)poste('/auth/v1/logout?scope=local',{},a).catch(()=>{})};
 $('cx').onsubmit=async e=>{e.preventDefault();$('ce').hidden=true;$('cb').disabled=true;let m='';
- try{const r=await poste('/auth/v1/token?grant_type=password',{email:$('em').value.trim(),password:$('mp').value});if(r.ok){recu(await r.json());$('mp').value='';charger()}else m=r.status===429?'Trop d’essais. Attends quelques minutes, puis recommence.':r.status<500?'E-mail ou mot de passe incorrect.':'Le serveur ne répond pas. Réessaie dans un moment.'}catch(x){m='Pas de connexion Internet. Réessaie.'}
+ try{const r=await poste('/auth/v1/token?grant_type=password',{email:$('em').value.trim(),password:$('mp').value});if(r.ok){recu(await r.json());$('mp').value='';ouvert=true;charger()}else m=r.status===429?'Trop d’essais. Attends quelques minutes, puis recommence.':r.status<500?'E-mail ou mot de passe incorrect.':'Le serveur ne répond pas. Réessaie dans un moment.'}catch(x){m='Pas de connexion Internet. Réessaie.'}
  $('cb').disabled=false;if(m){$('ce').textContent=m;$('ce').hidden=false}};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ses)charger()});charger();
+$('fb').onclick=activer;$('fx').onclick=()=>{poserCle(null);$('ft').textContent='Protéger l’ouverture avec Face ID ?';boutons()};$('vo').onclick=()=>deverrouiller(false);$('vm').onclick=()=>$('dx').click();
+document.addEventListener('visibilitychange',()=>{if(document.hidden){parti=Date.now();return}if(!ses||face)return;if(cle&&Date.now()-parti>60000){tour++;ouvert=false}charger()});charger();
 </script></body></html>
