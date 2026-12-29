@@ -25,7 +25,7 @@ form,#vr{margin-top:16vh}form h1,#vr h1{font-weight:700;font-size:30px;margin:22
 <main id="ap" hidden><div class="h"><svg width="104" height="46" role="img" aria-label="INJETECH"><use href="#l"/></svg><button id="maj" aria-label="Actualiser les chiffres">Statistiques vitrine<br><span id="hr">Chargement…</span></button></div>
 <div class="fi" id="fa" hidden><span id="ft">Protéger l’ouverture avec Face ID ?</span><button id="fb">Activer</button></div>
 <div class="f" id="per"><button data-j="1">Aujourd’hui</button><button data-j="7">7 jours</button><button data-j="30">30 jours</button><button data-j="0">Tout</button></div>
-<div class="m" id="er" role="alert" hidden></div>
+<div id="eb" hidden><div class="m" id="er" role="alert"></div><button class="e" id="re" style="margin-top:4px">Réessayer</button></div>
 <div id="co" hidden><div class="t"><div><b id="sc"></b><span id="scl"></span></div><div><b id="vi"></b><span>visites en tout</span></div></div>
 <h2 id="gt"></h2><div class="g" id="gr"></div><h2>D’où viennent les visites</h2><div id="so"></div><h2>Ce qu’ils ont fait ensuite</h2><div id="ac"></div></div>
 <button class="d" id="fx" hidden>Désactiver Face ID</button><button class="d" id="dx" style="margin-top:8px">Se déconnecter</button></main>
@@ -34,7 +34,7 @@ form,#vr{margin-top:16vh}form h1,#vr h1{font-weight:700;font-size:30px;margin:22
 const U='https://ubxgospzvwhjnhfoxstv.supabase.co',CLE='sb_publishable_5MiseOlCOUqdpwyxG53jfw_MdLmoK66',NOM='injetech_stats_session',$=i=>document.getElementById(i);
 let ses=null,jours=7,tour=0;try{ses=JSON.parse(localStorage.getItem(NOM))}catch(e){}
 const garder=s=>{ses=s;try{s?localStorage.setItem(NOM,JSON.stringify(s)):localStorage.removeItem(NOM)}catch(e){}};
-const poste=(c,corps,jeton)=>fetch(U+c,{method:'POST',headers:{apikey:CLE,'Content-Type':'application/json',...(jeton?{Authorization:'Bearer '+jeton}:{})},body:JSON.stringify(corps||{})});
+async function poste(c,corps,jeton){const k=new AbortController(),t=setTimeout(()=>k.abort(),10000);try{const r=await fetch(U+c,{method:'POST',cache:'no-store',signal:k.signal,headers:{apikey:CLE,'Content-Type':'application/json',...(jeton?{Authorization:'Bearer '+jeton}:{})},body:JSON.stringify(corps||{})});const x=await r.text();return{ok:r.ok,status:r.status,json:()=>JSON.parse(x)}}finally{clearTimeout(t)}}
 const voir=s=>{for(const x of['cx','vr','ap'])$(x).hidden=s!==x};
 // Verrou Face ID : bloque l'ouverture sur ce téléphone. La vraie protection des chiffres reste le compte (règles de la base).
 const VER='injetech_stats_faceid',al=n=>crypto.getRandomValues(new Uint8Array(n)),b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),oct=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
@@ -67,10 +67,10 @@ function dessiner(d,j){
  if(!ent.length)s.append(el('div','vide','Aucune visite sur cette période.'));
  ent.forEach(([k,n])=>{const l=el('div','s'),z=el('div'),b=el('b');b.style.width=Math.max(2,n/ent[0][1]*100)+'%';z.append(b);l.append(el('span','',SO[k]||k),z,el('em','',nb(n)));s.append(l)});
  const a=$('ac');a.replaceChildren();Object.entries(AC).forEach(([k,t])=>{const l=el('div','k');l.append(el('span','',t),el('em','',nb(d.actions[k]||0)));a.append(l)});
- $('co').hidden=false;$('er').hidden=true;const h=new Date();$('hr').textContent='Mise à jour à '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')}
+ $('co').hidden=false;$('eb').hidden=true;const h=new Date();$('hr').textContent='Mise à jour à '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')}
 async function charger(){if(!ses)return voir('cx');if(cle&&!ouvert){verrouiller();return deverrouiller(true)}voir('ap');boutons();[...$('per').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.j===jours));const n=++tour,j=jours;$('hr').textContent='Chargement…';
- try{const d=await lire(j);if(n===tour&&ses)dessiner(d,j)}catch(e){if(n!==tour)return;if(e instanceof Fin){garder(null);poserCle(null);return voir('cx')}$('hr').textContent='Pas à jour';$('co').hidden=true;$('er').textContent='Les chiffres ne se chargent pas. Vérifie ta connexion Internet, puis touche « Statistiques vitrine » en haut pour réessayer.';$('er').hidden=false}}
-$('per').onclick=e=>{const b=e.target.closest('[data-j]');if(b){jours=+b.dataset.j;charger()}};$('maj').onclick=charger;
+ try{let d;try{d=await lire(j)}catch(e){if(e instanceof Fin||n!==tour)throw e;$('hr').textContent='Nouvel essai…';d=await lire(j)}if(n===tour&&ses)dessiner(d,j)}catch(e){if(n!==tour)return;if(e instanceof Fin){garder(null);poserCle(null);return voir('cx')}$('hr').textContent='Pas à jour';$('co').hidden=true;$('er').textContent='Les chiffres ne se chargent pas. Vérifie ta connexion Internet, puis touche « Réessayer ».';$('eb').hidden=false}}
+$('per').onclick=e=>{const b=e.target.closest('[data-j]');if(b){jours=+b.dataset.j;charger()}};$('maj').onclick=$('re').onclick=charger;
 $('dx').onclick=()=>{const a=ses&&ses.a;tour++;garder(null);poserCle(null);ouvert=false;$('co').hidden=true;voir('cx');if(a)poste('/auth/v1/logout?scope=local',{},a).catch(()=>{})};
 $('cx').onsubmit=async e=>{e.preventDefault();$('ce').hidden=true;$('cb').disabled=true;let m='';
  try{const r=await poste('/auth/v1/token?grant_type=password',{email:$('em').value.trim(),password:$('mp').value});if(r.ok){recu(await r.json());$('mp').value='';ouvert=true;charger()}else m=r.status===429?'Trop d’essais. Attends quelques minutes, puis recommence.':r.status<500?'E-mail ou mot de passe incorrect.':'Le serveur ne répond pas. Réessaie dans un moment.'}catch(x){m='Pas de connexion Internet. Réessaie.'}
