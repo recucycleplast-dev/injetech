@@ -1,6 +1,6 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';font-src 'self';img-src 'self';manifest-src 'self';base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';font-src 'self';img-src 'self';manifest-src 'self';connect-src https://ubxgospzvwhjnhfoxstv.supabase.co;base-uri 'none';form-action 'none'">
 <title>INJETECH Visites</title><meta name="theme-color" content="#0c1430"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="INJE Visites"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png"><link rel="manifest" href="manifest.json">
 <style>
 @font-face{font-family:S;font-weight:600;src:url(../stats/s6.woff2)}@font-face{font-family:S;font-weight:700;src:url(../stats/s7.woff2)}
@@ -27,20 +27,29 @@ footer{margin-top:36px;padding-top:14px;border-top:1px dashed #3a497a;color:#a9b
 <svg width="118" height="52" role="img" aria-label="INJETECH"><use href="#l"/></svg>
 <nav id="nav"><button data-o="jour">Aujourd’hui</button><button data-o="revoir">À revoir</button><button data-o="mois">Mon mois</button></nav>
 <main id="m" aria-live="polite"></main>
-<footer>Version d’essai. Clients et visites inventés, rien n’est envoyé.<div><button id="sim">Simuler un scan</button><button id="raz">Recommencer</button></div></footer>
+<footer><span id="et"></span><br>Version d’essai, clients inventés.<div><button id="sim">Simuler un scan</button></div></footer>
 <script>
 'use strict';
 // ---- Données. La version réelle remplacera seulement ce bloc « source ». ----
 const SEUILS=[[45,'#ff5a62','45 jours et plus'],[30,'#ff9f45','De 30 à 44 jours'],[15,'#ffe066','De 15 à 29 jours']];
-const source=(()=>{const K='inje-visites-essai-2';let mem=null;
- const lire=()=>{if(mem)return mem;try{mem=JSON.parse(localStorage.getItem(K))}catch(e){}return mem=mem&&Array.isArray(mem.v)?mem:creer()};
- const garder=()=>{try{localStorage.setItem(K,JSON.stringify(mem))}catch(e){}};
- const W=['Alger','Alger','Alger','Oran','Oran','Blida','Tipaza','Sétif','Boumerdès','Béjaïa'];
- const clients=Array.from({length:60},(_,i)=>({c:'CL-'+String(901+i).padStart(5,'0'),w:W[i%W.length]}));
- function creer(){let g=20261;const h=n=>(g=(g*16807)%2147483647)%n,v=[],auj=new Date();
-  clients.forEach((c,i)=>{if(i%5===4)return;let j=[2,6,11,16,20,24,31,38,47,62][h(10)]+h(5);for(let k=0;k<4&&j<150;k++,j+=12+h(24)){const d=new Date(auj);d.setDate(d.getDate()-j);if(d.getDay()===5)d.setDate(d.getDate()-1);d.setHours(9+h(7),h(60),0,0);v.push({c:c.c,t:+d})}});
-  mem={v};garder();return mem}
- return{clients,visites:()=>lire().v,ajouter(c){const x={c,t:Date.now()};lire().v.push(x);garder();return x},annuler(x,o){x.a=o?Date.now():0;garder()},raz(){try{localStorage.removeItem(K)}catch(e){}mem=null}}})();
+const U='https://ubxgospzvwhjnhfoxstv.supabase.co',CLE='sb_publishable_5MiseOlCOUqdpwyxG53jfw_MdLmoK66';
+async function rpc(f,p){const k=new AbortController(),t=setTimeout(()=>k.abort(),10000);try{const r=await fetch(U+'/rest/v1/rpc/visites_essai_'+f,{method:'POST',cache:'no-store',signal:k.signal,headers:{apikey:CLE,'Content-Type':'application/json'},body:JSON.stringify(p)});if(!r.ok)throw Error();return await r.json()}finally{clearTimeout(t)}}
+const clients=Array.from({length:60},(_,i)=>({c:'CL-'+String(901+i).padStart(5,'0'),w:['Alger','Alger','Alger','Oran','Oran','Blida','Tipaza','Sétif','Boumerdès','Béjaïa'][i%10]}));
+const passe=(()=>{let g=20261;const h=n=>(g=(g*16807)%2147483647)%n,v=[];clients.forEach((c,i)=>{if(i%5===4)return;let j=[2,6,11,16,20,24,31,38,47,62][h(10)]+h(5);for(let k=0;k<4&&j<150;k++,j+=12+h(24)){const d=new Date(2026,11,29);d.setDate(d.getDate()-j);if(d.getDay()===5)d.setDate(d.getDate()-1);d.setHours(9+h(7),h(60),0,0);v.push({c:c.c,t:+d})}});return v})();
+const source=(()=>{const K='inje-visites-essai-3',KJ='inje-visites-jeton';let v=[],jeton='',envoi=null,refaire=false;
+ try{const x=JSON.parse(localStorage.getItem(K));if(Array.isArray(x))v=x;jeton=localStorage.getItem(KJ)||''}catch(e){}
+ const garder=()=>{try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}};
+ const poser=j=>{jeton=j;try{j?localStorage.setItem(KJ,j):localStorage.removeItem(KJ)}catch(e){}};
+ // p : visite pas encore envoyée. q : annulation pas encore envoyée.
+ async function tour(){
+  for(const x of v.filter(x=>x.p&&!x.a)){const r=await rpc('enregistrer',{p_jeton:jeton,p_client:x.c,p_quand:x.t});if(r.err==='telephone'){poser('');return 'coupe'}if(r.id){x.id=r.id;x.t=r.t;delete x.p;garder()}else{v.splice(v.indexOf(x),1);garder()}}
+  for(const x of v.filter(x=>x.q&&x.id)){const veut=!!x.a,r=await rpc('annuler',{p_jeton:jeton,p_id:x.id,p_annuler:veut});if(r.err==='telephone'){poser('');return 'coupe'}if(!!x.a===veut){delete x.q;garder()}}
+  const r=await rpc('liste',{p_jeton:jeton});if(r.err==='telephone'){poser('');return 'coupe'}
+  const ids=new Set(r.v.map(x=>x.id)),vu=new Set();for(const y of r.v){const x=v.find(z=>z.id===y.id);if(!x)v.push(y);else if(!x.q)Object.assign(x,y)}
+  v=v.filter(x=>{if(!x.id)return x.p;if(!ids.has(x.id)||vu.has(x.id))return false;vu.add(x.id);return true});garder();return 'ok'}
+ const envoyer=()=>{if(!jeton)return Promise.resolve('seul');if(envoi){refaire=true;return envoi}return envoi=(async()=>{try{let r;do{refaire=false;r=await tour()}while(refaire&&r==='ok');return r}catch(e){return 'attente'}finally{envoi=null}})()};
+ return{clients,visites:()=>[...passe,...v],relie:()=>!!jeton,occupe:()=>!!envoi,envoyer,ajouter(c){const x={c,t:Date.now(),a:0,p:1};v.push(x);garder();return x},annuler(x,o){x.a=o?Date.now():0;if(!x.p)x.q=1;garder()},
+ async activer(code){const r=await rpc('activer',{p_code:code});if(!r.jeton)return false;v=[];garder();poser(r.jeton);return true}}})();
 // ---- Calculs ----
 const $=s=>document.querySelector(s),J=t=>{const d=new Date(t);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5},H=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),D=t=>new Date(t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
 const pl=(n,s)=>n+' '+s+(n>1?'s':''),par=c=>source.clients.find(x=>x.c===c),bonnes=()=>source.visites().filter(v=>!v.a);
@@ -50,19 +59,21 @@ const coul=n=>(SEUILS.find(s=>n>=s[0])||[])[1];
 const el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)a==='on'?e.onclick=p.on:a==='css'?e.style.cssText=p.css:e.setAttribute(a,p[a]);e.append(...k.filter(x=>x!=null));return e};
 const jourV=()=>source.visites().filter(v=>J(v.t)===J(Date.now())).sort((a,b)=>b.t-a.t);
 // ---- Morceaux d’écran ----
-let onglet='jour',wil='',ouverts={},fiche='',dec=0,scan=null;
+let onglet='jour',wil='',ouverts={},fiche='',dec=0,scan=null,lien='',msg='',reseau='';
 const rang=c=>{const b=el('button',{class:'r','aria-expanded':fiche===c.c,on(){fiche=fiche===c.c?'':c.c;rendre()}},c.n!=null&&coul(c.n)?el('i',{css:'background:'+coul(c.n)}):el('i',{css:'border:2px solid #6b7bab'}),el('span',{},el('strong',{},c.c),el('small',{},c.w)),el('em',{},c.n==null?'Jamais':pl(c.n,'jour')));
  if(fiche!==c.c)return[b];const v=bonnes().filter(x=>x.c===c.c).sort((a,b)=>b.t-a.t).slice(0,3);return[b,el('div',{class:'x'},...(v.length?['Dernières visites',...v.flatMap(x=>[el('br'),D(x.t)+' à '+H(x.t)])]:['Aucune visite enregistrée.']))]};
 const groupe=(cle,titre,l,max)=>l.length?[el('h2',{},titre+', '+pl(l.length,'client')),...(ouverts[cle]?l:l.slice(0,max)).flatMap(rang),l.length>max?el('button',{class:'l p',on(){ouverts[cle]=!ouverts[cle];rendre()}},ouverts[cle]?'Réduire':'Voir '+(l.length-max>1?'les '+(l.length-max)+' autres':'l’autre')):null]:[];
-const ligneJ=v=>el('div',{class:'r'},el('span',{class:v.a?'ba':''},el('strong',{},v.c),el('small',{},(par(v.c)||{}).w||'')),v.a?el('small',{},'annulée'):null,el('em',{class:v.a?'ba':''},H(v.t)));
+const ligneJ=v=>el('div',{class:'r'},el('span',{class:v.a?'ba':''},el('strong',{},v.c),el('small',{},(par(v.c)||{}).w||'')),v.a?el('small',{},'annulée'):v.p&&source.relie()?el('small',{},'à envoyer'):null,el('em',{class:v.a?'ba':''},H(v.t)));
 const COCHE='M4 12.5l5.2 5.2L20 6.8',CROIX='M6 6l12 12M18 6L6 18';
 const rond=(k,d)=>{const x=el('div',{class:'ok '+k});x.innerHTML='<svg viewBox="0 0 24 24" width="48" aria-hidden="true"><path d="'+d+'" fill="none" stroke="#0c1430" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';return x};
 // ---- Écrans ----
 const E={
+lien(){return[el('h1',{css:'margin-top:48px'},'Relier ce téléphone'),el('p',{class:'q',css:'margin-top:12px'},'Les visites scannées avec ce téléphone seront enregistrées avec le numéro du client, la date et l’heure. INJETECH pourra les voir.'),msg?el('p',{class:'q',css:'color:#ff9f9f;margin-top:14px',role:'alert'},msg):null,
+ el('button',{class:'b',id:'rel',async on(){const b=$('#rel');b.disabled=true;b.textContent='Un instant…';try{if(await source.activer(lien)){lien=msg='';synchro()}else msg='Ce lien a déjà servi ou n’est plus valable. Demande un nouveau lien.'}catch(e){msg='Pas de connexion Internet. Réessaie.'}rendre()}},'Relier ce téléphone'),el('button',{class:'l',on(){lien=msg='';rendre()}},'Plus tard')]},
 scan(){const s=scan;if(!s.cl)return[rond('n',CROIX),el('h1',{},'Étiquette inconnue'),el('p',{class:'q'},'Ce numéro n’est pas dans la liste. Aucune visite enregistrée.'),fermer()];
  const v=s.v,an=!!v.a,l=etat().filter(c=>c.w===s.cl.w&&c.c!==s.cl.c&&c.n>=15).sort((a,b)=>b.n-a.n).slice(0,3);
- return[rond(an?'n':s.deja?'w':'',an?CROIX:COCHE),el('h1',{},an?'Visite annulée':s.deja?'Déjà enregistrée':'Visite enregistrée'),el('div',{class:'num'},s.cl.c),el('p',{class:'q'},s.deja&&!an?'Aujourd’hui à '+H(v.t)+'. Elle compte une seule fois.':s.avant?'Dernière visite '+du(s.avant):'Première visite'),
- el('button',{class:'l',on(){source.annuler(v,!an);rendre()}},an?'Rétablir la visite':'Annuler cette visite'),
+ return[rond(an?'n':s.deja?'w':'',an?CROIX:COCHE),el('h1',{},an?'Visite annulée':s.deja?'Déjà enregistrée':!source.relie()||!v.p?'Visite enregistrée':reseau==='attente'?'Visite gardée':'Enregistrement…'),el('div',{class:'num'},s.cl.c),v.p&&!an&&reseau==='attente'?el('p',{class:'q'},'Pas d’Internet. Elle partira toute seule quand tu rouvriras l’application avec Internet.'):null,el('p',{class:'q'},s.deja&&!an?'Aujourd’hui à '+H(v.t)+'. Elle compte une seule fois.':s.avant?'Dernière visite '+du(s.avant):'Première visite'),
+ el('button',{class:'l',on(){source.annuler(v,!an);synchro()}},an?'Rétablir la visite':'Annuler cette visite'),
  ...(l.length?[el('h2',{},'Aussi à revoir à '+s.cl.w),...l.flatMap(rang)]:[]),fermer()]},
 jour(){const l=jourV(),n=l.filter(v=>!v.a).length;return[el('p',{class:'gr'},el('b',{},String(n)),n>1?'visites aujourd’hui':'visite aujourd’hui'),...(l.length?l.map(ligneJ):[el('p',{class:'vide'},'Scanne l’étiquette INJETECH chez le client avec l’appareil photo de ton téléphone.')])]},
 revoir(){const t=etat(),a=t.filter(c=>c.n>=15),nb={};a.forEach(c=>nb[c.w]=(nb[c.w]||0)+1);t.forEach(c=>nb[c.w]=nb[c.w]||0);const ok=c=>!wil||c.w===wil,f=a.filter(ok).sort((x,y)=>y.n-x.n);
@@ -77,11 +88,12 @@ mois(){const n=new Date(),a=new Date(n.getFullYear(),n.getMonth()+dec,1),b=new D
  el('h2',{},'Visites par semaine'),...s.map(([d,e,k])=>el('div',{class:'s'},el('span',{},d===e?'Le '+d:d+' au '+e),el('b',{css:'width:'+k/mx*100+'%'}),el('em',{},String(k)))),
  el('h2',{},'Clients vus par wilaya'),...Object.entries(w).sort((x,y)=>y[1][1]-x[1][1]).map(([k,o])=>el('div',{class:'r',css:'min-height:44px'},el('span',{},k),el('em',{},o[0]+' sur '+o[1])))]}};
 const fermer=()=>el('button',{class:'b',on(){scan=null;onglet='jour';rendre();scrollTo(0,0)}},'Voir mes visites du jour');
-function rendre(){$('#nav').hidden=!!scan;document.querySelectorAll('nav button').forEach(b=>!scan&&b.dataset.o===onglet?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));const c=$('.ch'),x=c?c.scrollLeft:0;$('#m').replaceChildren(...E[scan?'scan':onglet]().filter(Boolean));if($('.ch'))$('.ch').scrollLeft=x}
-function scanner(code){const cl=par(code);fiche='';if(!cl)scan={};else{const v=source.visites().find(x=>x.c===code&&!x.a&&J(x.t)===J(Date.now())),av=Math.max(0,...bonnes().filter(x=>x.c===code&&J(x.t)<J(Date.now())).map(x=>x.t));scan={cl,deja:!!v,avant:av,v:v||source.ajouter(code)}}rendre();scrollTo(0,0)}
+async function synchro(){const p=source.envoyer();if(reseau==='ok')reseau='';rendre();const r=await p;if(r!=='seul'||reseau!=='coupe')reseau=r;rendre()}
+function rendre(){$('#et').textContent=source.relie()?reseau==='attente'?'Téléphone relié, pas d’Internet.':'Téléphone relié.':reseau==='coupe'?'Ce téléphone a été coupé. Demande un nouveau lien.':'Téléphone non relié : les visites restent ici.';$('#nav').hidden=!!scan||!!lien;document.querySelectorAll('nav button').forEach(b=>!scan&&b.dataset.o===onglet?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));const c=$('.ch'),x=c?c.scrollLeft:0;$('#m').replaceChildren(...E[lien?'lien':scan?'scan':onglet]().filter(Boolean));if($('.ch'))$('.ch').scrollLeft=x}
+function scanner(code){const cl=par(code);fiche='';if(!cl)scan={};else{const v=source.visites().find(x=>x.c===code&&!x.a&&J(x.t)===J(Date.now())),av=Math.max(0,...bonnes().filter(x=>x.c===code&&J(x.t)<J(Date.now())).map(x=>x.t));scan={cl,deja:!!v,avant:av,v:v||source.ajouter(code)}}synchro();scrollTo(0,0)}
 $('#nav').onclick=e=>{const o=e.target.dataset.o;if(o){onglet=o;fiche='';dec=0;rendre();scrollTo(0,0)}};
 $('#sim').onclick=()=>{const l=source.clients;scanner(l[Math.floor(Math.random()*l.length)].c)};
-$('#raz').onclick=()=>{source.raz();scan=null;onglet='jour';wil='';ouverts={};fiche='';dec=0;rendre();scrollTo(0,0)};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)rendre()});
-const c0=new URLSearchParams(location.search).get('c');if(c0){history.replaceState(null,'',location.pathname);scanner(c0.trim().toUpperCase())}else rendre();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)synchro()});addEventListener('online',synchro);
+const lireLien=()=>{const h=/^#lien=([0-9a-f]{48})$/.exec(location.hash);if(h){lien=h[1];msg='';scan=null;history.replaceState(null,'',location.pathname);rendre();return true}};addEventListener('hashchange',lireLien);
+if(!lireLien()){const c0=new URLSearchParams(location.search).get('c');if(c0){history.replaceState(null,'',location.pathname);scanner(c0.trim().toUpperCase())}else synchro()}
 </script></body></html>

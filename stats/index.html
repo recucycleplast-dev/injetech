@@ -32,7 +32,7 @@ form,#vr{margin-top:16vh}form h1,#vr h1{font-weight:700;font-size:30px;margin:22
 <div id="eb" hidden><div class="m" id="er" role="alert"></div><button class="e" id="re" style="margin-top:4px">Réessayer</button></div>
 <div id="co" hidden><div class="t"><div><b id="sc"></b><span id="scl"></span></div><div><b id="vi"></b><span>visites en tout</span></div></div>
 <h2 id="gt"></h2><div class="g" id="gr"></div><h2>D’où viennent les visites</h2><div id="so"></div><h2>Ce qu’ils ont fait ensuite</h2><div id="ac"></div></div></div>
-<div id="vis" hidden><p class="vide" style="padding:12px 0 0;color:#ffe066">Essai : clients et visites inventés.</p><div class="f" id="vp"><button data-j="1">Aujourd’hui</button><button data-j="7">7 jours</button><button data-j="30">30 jours</button></div><div id="vc"></div><div class="es">Pour essayer, sans lien avec INJESOFT.<div><button id="vs">Simuler une visite</button><button id="vz">Recommencer</button></div></div></div>
+<div id="vis" hidden><p class="vide" style="padding:12px 0 0;color:#ffe066">Essai : clients et visites inventés.</p><div class="f" id="vp"><button data-j="1">Aujourd’hui</button><button data-j="7">7 jours</button><button data-j="30">30 jours</button></div><div id="vc"></div><div class="es"><span id="vi2" role="status">Chargement…</span><div><button id="vs">Créer un lien</button><button id="vk" hidden>Couper le téléphone</button></div><div id="vl" hidden style="display:block"><p class="vide">Lien prêt. Il sert une seule fois, pendant 24 heures. Le téléphone déjà relié sera coupé.</p><button class="e" id="vp2" style="margin-top:4px;background:#d71c26">Envoyer le lien</button></div></div></div>
 <button class="d" id="fx" hidden>Désactiver Face ID</button><button class="d" id="dx" style="margin-top:8px">Se déconnecter</button></main>
 <script>
 'use strict';
@@ -73,26 +73,23 @@ function dessiner(d,j){
  ent.forEach(([k,n])=>{const l=el('div','s'),z=el('div'),b=el('b');b.style.width=Math.max(2,n/ent[0][1]*100)+'%';z.append(b);l.append(el('span','',SO[k]||k),z,el('em','',nb(n)));s.append(l)});
  const a=$('ac');a.replaceChildren();Object.entries(AC).forEach(([k,t])=>{const l=el('div','k');l.append(el('span','',t),el('em','',nb(d.actions[k]||0)));a.append(l)});
  $('co').hidden=false;$('eb').hidden=true;const h=new Date();$('hr').textContent='Mise à jour à '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')}
-async function charger(){if(!ses)return voir('cx');if(cle&&!ouvert){verrouiller();return deverrouiller(true)}voir('ap');boutons();[...$('per').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.j===jours));const n=++tour,j=jours;$('hr').textContent='Chargement…';
+async function charger(){if(!ses)return voir('cx');if(cle&&!ouvert){verrouiller();return deverrouiller(true)}voir('ap');boutons();if(!$('vis').hidden)Visites.ouvrir();[...$('per').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.j===jours));const n=++tour,j=jours;$('hr').textContent='Chargement…';
  try{let d;try{d=await lire(j)}catch(e){if(e instanceof Fin||n!==tour)throw e;$('hr').textContent='Nouvel essai…';d=await lire(j)}if(n===tour&&ses)dessiner(d,j)}catch(e){if(n!==tour)return;if(e instanceof Fin){garder(null);poserCle(null);return voir('cx')}$('hr').textContent='Pas à jour';$('co').hidden=true;$('er').textContent='Les chiffres ne se chargent pas. Vérifie ta connexion Internet, puis touche « Réessayer ».';$('eb').hidden=false}}
 $('per').onclick=e=>{const b=e.target.closest('[data-j]');if(b){jours=+b.dataset.j;charger()}};$('maj').onclick=$('re').onclick=charger;
-$('dx').onclick=()=>{const a=ses&&ses.a;tour++;garder(null);poserCle(null);ouvert=false;$('co').hidden=true;voir('cx');if(a)poste('/auth/v1/logout?scope=local',{},a).catch(()=>{})};
+$('dx').onclick=()=>{const a=ses&&ses.a;Visites.vider();tour++;garder(null);poserCle(null);ouvert=false;$('co').hidden=true;voir('cx');if(a)poste('/auth/v1/logout?scope=local',{},a).catch(()=>{})};
 $('cx').onsubmit=async e=>{e.preventDefault();$('ce').hidden=true;$('cb').disabled=true;let m='';
  try{const r=await poste('/auth/v1/token?grant_type=password',{email:$('em').value.trim(),password:$('mp').value});if(r.ok){recu(await r.json());$('mp').value='';ouvert=true;charger()}else m=r.status===429?'Trop d’essais. Attends quelques minutes, puis recommence.':r.status<500?'E-mail ou mot de passe incorrect.':'Le serveur ne répond pas. Réessaie dans un moment.'}catch(x){m='Pas de connexion Internet. Réessaie.'}
  $('cb').disabled=false;if(m){$('ce').textContent=m;$('ce').hidden=false}};
 $('fb').onclick=activer;$('fx').onclick=()=>{poserCle(null);$('ft').textContent='Protéger l’ouverture avec Face ID ?';boutons()};$('vo').onclick=()=>deverrouiller(false);$('vm').onclick=()=>$('dx').click();
 // ---- Onglet Visites (essai). La version réelle remplacera seulement le bloc « source ». ----
 const Visites=(()=>{const SEUILS=[[45,'#ff5a62','45 jours et plus'],[30,'#ff9f45','De 30 à 44 jours'],[15,'#ffe066','De 15 à 29 jours']];
-const source=(()=>{const K='inje-visites-essai-2';let mem=null;
- const lire=()=>{if(mem)return mem;try{mem=JSON.parse(localStorage.getItem(K))}catch(e){}return mem=mem&&Array.isArray(mem.v)?mem:creer()};
- const garder=()=>{try{localStorage.setItem(K,JSON.stringify(mem))}catch(e){}};
- const W=['Alger','Alger','Alger','Oran','Oran','Blida','Tipaza','Sétif','Boumerdès','Béjaïa'];
- const clients=Array.from({length:60},(_,i)=>({c:'CL-'+String(901+i).padStart(5,'0'),w:W[i%W.length]}));
- function creer(){let g=20261;const h=n=>(g=(g*16807)%2147483647)%n,v=[],auj=new Date();
-  clients.forEach((c,i)=>{if(i%5===4)return;let j=[2,6,11,16,20,24,31,38,47,62][h(10)]+h(5);for(let k=0;k<4&&j<150;k++,j+=12+h(24)){const d=new Date(auj);d.setDate(d.getDate()-j);if(d.getDay()===5)d.setDate(d.getDate()-1);d.setHours(9+h(7),h(60),0,0);v.push({c:c.c,t:+d})}});
-  mem={v};garder();return mem}
- return{clients,visites:()=>lire().v,ajouter(c){const x={c,t:Date.now()};lire().v.push(x);garder();return x},annuler(x,o){x.a=o?Date.now():0;garder()},raz(){try{localStorage.removeItem(K)}catch(e){}mem=null}}})();
-
+const clients=Array.from({length:60},(_,i)=>({c:'CL-'+String(901+i).padStart(5,'0'),w:['Alger','Alger','Alger','Oran','Oran','Blida','Tipaza','Sétif','Boumerdès','Béjaïa'][i%10]}));
+const passe=(()=>{let g=20261;const h=n=>(g=(g*16807)%2147483647)%n,v=[];clients.forEach((c,i)=>{if(i%5===4)return;let j=[2,6,11,16,20,24,31,38,47,62][h(10)]+h(5);for(let k=0;k<4&&j<150;k++,j+=12+h(24)){const d=new Date(2026,11,29);d.setDate(d.getDate()-j);if(d.getDay()===5)d.setDate(d.getDate()-1);d.setHours(9+h(7),h(60),0,0);v.push({c:c.c,t:+d})}});return v})();
+let recus=[],tel=null,etat='',lien='',chrono=0;const source={clients,visites:()=>[...passe,...recus]};
+const appel=async(f)=>{if(Date.now()>ses.f-60000)await renouveler();const q=()=>poste('/rest/v1/rpc/visites_essai_'+f,{},ses.a);let r=await q();if(r.status===401){await renouveler();r=await q()}if(!r.ok)throw Error();return r.json()};
+const actif=()=>ses&&!document.hidden&&!$('vis').hidden&&!$('ap').hidden;
+async function charger(){if(!actif())return;clearTimeout(chrono);try{const d=await appel('patron');if(!ses)return;recus=d.v;tel=d.telephone;etat='ok'}catch(e){etat='err'}if(actif()){rendre();chrono=setTimeout(charger,20000)}}
+function outils(){const h=new Date();$('vi2').textContent=etat==='err'?'Pas à jour. Vérifie ta connexion Internet.':etat==='ok'?'À jour à '+String(h.getHours()).padStart(2,'0')+':'+String(h.getMinutes()).padStart(2,'0')+'. '+(tel?'Téléphone relié le '+D(tel)+' à '+H(tel)+'.':'Aucun téléphone relié.'):'Chargement…';$('vk').hidden=!tel}
 const nom=c=>'Client '+c.c.slice(-3).replace(/^9/,''),J=t=>{const d=new Date(t);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5},H=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),D=t=>new Date(t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),pl=(n,m)=>n+' '+m+(n>1?'s':'');
 const E=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)a==='on'?e.onclick=p.on:a==='css'?e.style.cssText=p.css:e.setAttribute(a,p[a]);e.append(...k.filter(x=>x!=null));return e};
 const par=c=>source.clients.find(x=>x.c===c);let per=7,jour=0,wil='',fiche='',ouv={};
@@ -100,7 +97,7 @@ const texte=(c,b)=>E('span',{class:b?'ba':''},E('strong',{},nom(c)),E('small',{}
 const rang=c=>{const b=E('button',{class:'r','aria-expanded':fiche===c.c,on(){fiche=fiche===c.c?'':c.c;rendre()}},E('i',{css:c.n==null?'border:2px solid #6b7bab':'background:'+SEUILS.find(s=>c.n>=s[0])[1]}),texte(c),E('em',{},c.n==null?'Jamais':pl(c.n,'jour')));if(fiche!==c.c)return[b];
  const v=source.visites().filter(x=>!x.a&&x.c===c.c).sort((a,b)=>b.t-a.t).slice(0,3);return[b,E('div',{class:'x'},...(v.length?['Dernières visites',...v.flatMap(x=>[E('br'),D(x.t)+' à '+H(x.t)])]:['Aucune visite enregistrée.']))]};
 const groupe=(k,t,l,m)=>l.length?[E('h3',{},t+', '+pl(l.length,'client')),...(ouv[k]?l:l.slice(0,m)).flatMap(rang),l.length>m?E('button',{class:'l',on(){ouv[k]=!ouv[k];rendre()}},ouv[k]?'Réduire':l.length-m>1?'Voir les '+(l.length-m)+' autres':'Voir l’autre'):null]:[];
-function rendre(){const auj=J(Date.now());if(auj-jour>=per||jour>auj)jour=auj;[...$('vp').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.j===per));
+function rendre(){outils();const auj=J(Date.now());if(auj-jour>=per||jour>auj)jour=auj;[...$('vp').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.j===per));
  const tout=source.visites(),v=tout.filter(x=>!x.a),P=v.filter(x=>auj-J(x.t)<per),vus=new Set(P.map(x=>x.c)).size,an=tout.filter(x=>x.a&&auj-J(x.t)<per).length;
  const L=Array.from({length:per},(_,i)=>{const d=auj-per+1+i;return{d,n:P.filter(x=>J(x.t)===d).length}}),mx=Math.max(1,...L.map(x=>x.n));
  const lib=d=>{const x=new Date(d*864e5);return d===auj?'Aujourd’hui':new Date(x.getUTCFullYear(),x.getUTCMonth(),x.getUTCDate()).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())};
@@ -115,10 +112,11 @@ function rendre(){const auj=J(Date.now());if(auj-jour>=per||jour>auj)jour=auj;[.
  ...SEUILS.flatMap((s,i)=>groupe('s'+i,s[2],f.filter(c=>c.n>=s[0]&&(i===0||c.n<SEUILS[i-1][0])),3)),f.length?null:E('p',{class:'vide'},'Aucun client en retard ici.'),...groupe('j','Pas encore visités',T.filter(c=>c.n==null&&F(c)),2)].filter(Boolean));
  const ch=$('vc').querySelector('.ch');ch.scrollLeft=sx}
 $('vp').onclick=e=>{const b=e.target.closest('[data-j]');if(b){per=+b.dataset.j;jour=0;rendre()}};
-$('vs').onclick=()=>{const a=J(Date.now()),l=source.clients.filter(c=>!source.visites().some(x=>!x.a&&x.c===c.c&&J(x.t)===a));if(l.length)source.ajouter(l[Math.floor(Math.random()*l.length)].c);jour=0;rendre();scrollTo(0,0)};
-$('vz').onclick=()=>{source.raz();per=7;jour=0;wil=fiche='';ouv={};rendre();scrollTo(0,0)};
-return{rendre}})();
-$('on').onclick=e=>{const o=e.target.dataset.o;if(!o)return;for(const b of $('on').children)b.dataset.o===o?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');$('vitr').hidden=o!=='vitr';$('vis').hidden=o!=='vis';$('maj').style.visibility=o==='vis'?'hidden':'';if(o==='vis')Visites.rendre();scrollTo(0,0)};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('vis').hidden)Visites.rendre()});
+$('vs').onclick=async()=>{const b=$('vs');b.disabled=true;try{const r=await appel('lien');lien=location.origin+location.pathname.replace(/stats\/.*$/,'visites/')+'#lien='+r.code;$('vp2').textContent='Envoyer le lien';$('vl').hidden=false}catch(e){etat='err';outils()}b.disabled=false};
+$('vp2').onclick=async()=>{try{if(navigator.share)await navigator.share({text:lien});else{await navigator.clipboard.writeText(lien);$('vp2').textContent='Lien copié'}}catch(e){if(e.name!=='AbortError')$('vp2').textContent='Réessaie'}};
+let sur=0;$('vk').onclick=async()=>{const b=$('vk');if(Date.now()-sur>4000){sur=Date.now();b.textContent='Appuie encore pour couper';setTimeout(()=>b.textContent='Couper le téléphone',4000);return}sur=0;try{await appel('couper');$('vl').hidden=true;charger()}catch(e){etat='err';outils()}};
+const ouvrir=()=>{rendre();charger()},vider=()=>{clearTimeout(chrono);recus=[];tel=null;etat=lien='';$('vl').hidden=true};
+return{ouvrir,vider}})();
+$('on').onclick=e=>{const o=e.target.dataset.o;if(!o)return;for(const b of $('on').children)b.dataset.o===o?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');$('vitr').hidden=o!=='vitr';$('vis').hidden=o!=='vis';$('maj').style.visibility=o==='vis'?'hidden':'';if(o==='vis')Visites.ouvrir();scrollTo(0,0)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){parti=Date.now();return}if(!ses||face)return;if(cle&&Date.now()-parti>60000){tour++;ouvert=false}charger()});charger();
 </script></body></html>
