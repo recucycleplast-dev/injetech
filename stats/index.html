@@ -17,6 +17,10 @@ h2{font-weight:700;font-size:18px;margin:20px 0 8px}
 .m{color:#ffd0d3;background:#4a1a2a;border-radius:9px;padding:11px 13px;margin:14px 0;font-size:16px;line-height:1.35}.vide{color:#a9b6de;font-size:16px;line-height:1.4;padding:6px 0}
 .d{display:block;margin:22px auto 0;color:#a9b6de;font-size:15px;min-height:44px;padding:0 16px}
 form,#vr{margin-top:16vh}form h1,#vr h1{font-weight:700;font-size:30px;margin:22px 0 6px}form p,#vr p{color:#b7c3e8;line-height:1.4;margin-bottom:20px}label{display:block;font-size:15px;color:#b7c3e8;margin:14px 0 6px}input{width:100%;height:50px;border-radius:10px;background:#16214a;border:1px solid #3a497a;padding:0 14px;font-size:17px}.e{width:100%;height:52px;border-radius:10px;background:#d71c26;font-weight:700;font-size:18px;margin-top:22px}.e:disabled{opacity:.6}.fi{display:flex;align-items:center;gap:12px;background:#16214a;border-radius:11px;padding:10px 10px 10px 14px;margin-top:14px;line-height:1.3;font-size:16px}.fi span{flex:1}.fi button{background:#fff;color:#0c1430;border-radius:9px;height:44px;padding:0 16px;font-weight:700}
+.on{display:flex;gap:26px;border-bottom:1px solid #26345f;margin-top:6px}.on button{min-height:46px;color:#a9b6de;border-bottom:3px solid transparent;margin-bottom:-1px;padding:0}.on [aria-current]{color:#fff;border-color:#d71c26}
+#vis .g [aria-pressed=true] b{background:#fff}#vis .g [aria-pressed=true] span{color:#fff}.r{display:flex;width:100%;text-align:left;align-items:center;gap:12px;border-bottom:1px solid #1d2a54;min-height:56px;padding:7px 0}.r>span{flex:1;min-width:0;overflow-wrap:anywhere}.r i{width:11px;height:11px;border-radius:50%;flex:none}.r strong{font-weight:700}.r em{white-space:nowrap}#vis small{display:block;color:#a9b6de;font-size:15px}.ba{text-decoration:line-through;opacity:.6}
+.x{color:#b7c3e8;font-size:16px;line-height:1.5;padding:8px 0 10px 23px;border-bottom:1px solid #1d2a54}.ch{display:flex;gap:8px;overflow-x:auto;margin:8px -18px 0;padding:2px 18px 4px;scrollbar-width:none}.ch::-webkit-scrollbar{display:none}.ch button{flex:none;background:#16214a;color:#b7c3e8;border-radius:10px;min-height:44px;padding:0 13px;font-size:16px}.ch [aria-pressed=true]{background:#fff;color:#0c1430}
+.l{display:block;min-height:44px;color:#b7c3e8;text-decoration:underline;text-underline-offset:4px;padding:0}h3{font-weight:700;font-size:16px;color:#b7c3e8;margin:16px 0 2px}.es{margin-top:30px;padding-top:14px;border-top:1px dashed #3a497a;color:#a9b6de;font-size:15px;line-height:1.4}.es div{display:flex;gap:10px;margin-top:10px}.es button{flex:1;min-height:46px;border-radius:10px;background:#16214a;color:#fff;font-size:16px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="l" viewBox="0 0 525 230"><rect width="230" height="230" rx="24" fill="#d71c26"/><path d="M87 27H176Q202 27 202 53V176Q202 202 176 202H54Q28 202 28 176V77" fill="none" stroke="#08080a" stroke-width="14"/><text x="115" y="158" text-anchor="middle" font-family="Open Sans,Helvetica,Arial" font-weight="800" font-size="108" fill="#08080a">iN</text><rect x="229" y="155" width="296" height="75" fill="#08080a"/><text x="253" y="210" font-family="Open Sans,Helvetica,Arial" font-weight="700" font-size="52" fill="#fff">jeTech</text></symbol></svg>
 <form id="cx" hidden><svg width="150" height="66" role="img" aria-label="INJETECH"><use href="#l"/></svg><h1>Statistiques</h1><p>Connecte-toi avec le même compte que l’appli INJESOFT.</p>
@@ -24,10 +28,11 @@ form,#vr{margin-top:16vh}form h1,#vr h1{font-weight:700;font-size:30px;margin:22
 <section id="vr" hidden><svg width="150" height="66" role="img" aria-label="INJETECH"><use href="#l"/></svg><h1>Statistiques</h1><p>L’application est verrouillée.</p><div class="m" id="ve" role="alert" hidden></div><button class="e" id="vo">Ouvrir avec Face ID</button><button class="d" id="vm">Utiliser le mot de passe</button></section>
 <main id="ap" hidden><div class="h"><svg width="104" height="46" role="img" aria-label="INJETECH"><use href="#l"/></svg><button id="maj" aria-label="Actualiser les chiffres">Statistiques vitrine<br><span id="hr">Chargement…</span></button></div>
 <div class="fi" id="fa" hidden><span id="ft">Protéger l’ouverture avec Face ID ?</span><button id="fb">Activer</button></div>
-<div class="f" id="per"><button data-j="1">Aujourd’hui</button><button data-j="7">7 jours</button><button data-j="30">30 jours</button><button data-j="0">Tout</button></div>
+<nav class="on" id="on"><button data-o="vitr" aria-current="page">Vitrine</button><button data-o="vis">Visites</button></nav><div id="vitr"><div class="f" id="per"><button data-j="1">Aujourd’hui</button><button data-j="7">7 jours</button><button data-j="30">30 jours</button><button data-j="0">Tout</button></div>
 <div id="eb" hidden><div class="m" id="er" role="alert"></div><button class="e" id="re" style="margin-top:4px">Réessayer</button></div>
 <div id="co" hidden><div class="t"><div><b id="sc"></b><span id="scl"></span></div><div><b id="vi"></b><span>visites en tout</span></div></div>
-<h2 id="gt"></h2><div class="g" id="gr"></div><h2>D’où viennent les visites</h2><div id="so"></div><h2>Ce qu’ils ont fait ensuite</h2><div id="ac"></div></div>
+<h2 id="gt"></h2><div class="g" id="gr"></div><h2>D’où viennent les visites</h2><div id="so"></div><h2>Ce qu’ils ont fait ensuite</h2><div id="ac"></div></div></div>
+<div id="vis" hidden><p class="vide" style="padding:12px 0 0;color:#ffe066">Essai : clients et visites inventés.</p><div class="f" id="vp"><button data-j="1">Aujourd’hui</button><button data-j="7">7 jours</button><button data-j="30">30 jours</button></div><div id="vc"></div><div class="es">Pour essayer, sans lien avec INJESOFT.<div><button id="vs">Simuler une visite</button><button id="vz">Recommencer</button></div></div></div>
 <button class="d" id="fx" hidden>Désactiver Face ID</button><button class="d" id="dx" style="margin-top:8px">Se déconnecter</button></main>
 <script>
 'use strict';
@@ -76,5 +81,44 @@ $('cx').onsubmit=async e=>{e.preventDefault();$('ce').hidden=true;$('cb').disabl
  try{const r=await poste('/auth/v1/token?grant_type=password',{email:$('em').value.trim(),password:$('mp').value});if(r.ok){recu(await r.json());$('mp').value='';ouvert=true;charger()}else m=r.status===429?'Trop d’essais. Attends quelques minutes, puis recommence.':r.status<500?'E-mail ou mot de passe incorrect.':'Le serveur ne répond pas. Réessaie dans un moment.'}catch(x){m='Pas de connexion Internet. Réessaie.'}
  $('cb').disabled=false;if(m){$('ce').textContent=m;$('ce').hidden=false}};
 $('fb').onclick=activer;$('fx').onclick=()=>{poserCle(null);$('ft').textContent='Protéger l’ouverture avec Face ID ?';boutons()};$('vo').onclick=()=>deverrouiller(false);$('vm').onclick=()=>$('dx').click();
+// ---- Onglet Visites (essai). La version réelle remplacera seulement le bloc « source ». ----
+const Visites=(()=>{const SEUILS=[[45,'#ff5a62','45 jours et plus'],[30,'#ff9f45','De 30 à 44 jours'],[15,'#ffe066','De 15 à 29 jours']];
+const source=(()=>{const K='inje-visites-essai-2';let mem=null;
+ const lire=()=>{if(mem)return mem;try{mem=JSON.parse(localStorage.getItem(K))}catch(e){}return mem=mem&&Array.isArray(mem.v)?mem:creer()};
+ const garder=()=>{try{localStorage.setItem(K,JSON.stringify(mem))}catch(e){}};
+ const W=['Alger','Alger','Alger','Oran','Oran','Blida','Tipaza','Sétif','Boumerdès','Béjaïa'];
+ const clients=Array.from({length:60},(_,i)=>({c:'CL-'+String(901+i).padStart(5,'0'),w:W[i%W.length]}));
+ function creer(){let g=20261;const h=n=>(g=(g*16807)%2147483647)%n,v=[],auj=new Date();
+  clients.forEach((c,i)=>{if(i%5===4)return;let j=[2,6,11,16,20,24,31,38,47,62][h(10)]+h(5);for(let k=0;k<4&&j<150;k++,j+=12+h(24)){const d=new Date(auj);d.setDate(d.getDate()-j);if(d.getDay()===5)d.setDate(d.getDate()-1);d.setHours(9+h(7),h(60),0,0);v.push({c:c.c,t:+d})}});
+  mem={v};garder();return mem}
+ return{clients,visites:()=>lire().v,ajouter(c){const x={c,t:Date.now()};lire().v.push(x);garder();return x},annuler(x,o){x.a=o?Date.now():0;garder()},raz(){try{localStorage.removeItem(K)}catch(e){}mem=null}}})();
+
+const nom=c=>'Client '+c.c.slice(-3).replace(/^9/,''),J=t=>{const d=new Date(t);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5},H=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),D=t=>new Date(t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}),pl=(n,m)=>n+' '+m+(n>1?'s':'');
+const E=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)a==='on'?e.onclick=p.on:a==='css'?e.style.cssText=p.css:e.setAttribute(a,p[a]);e.append(...k.filter(x=>x!=null));return e};
+const par=c=>source.clients.find(x=>x.c===c);let per=7,jour=0,wil='',fiche='',ouv={};
+const texte=(c,b)=>E('span',{class:b?'ba':''},E('strong',{},nom(c)),E('small',{},c.w+', '+c.c));
+const rang=c=>{const b=E('button',{class:'r','aria-expanded':fiche===c.c,on(){fiche=fiche===c.c?'':c.c;rendre()}},E('i',{css:c.n==null?'border:2px solid #6b7bab':'background:'+SEUILS.find(s=>c.n>=s[0])[1]}),texte(c),E('em',{},c.n==null?'Jamais':pl(c.n,'jour')));if(fiche!==c.c)return[b];
+ const v=source.visites().filter(x=>!x.a&&x.c===c.c).sort((a,b)=>b.t-a.t).slice(0,3);return[b,E('div',{class:'x'},...(v.length?['Dernières visites',...v.flatMap(x=>[E('br'),D(x.t)+' à '+H(x.t)])]:['Aucune visite enregistrée.']))]};
+const groupe=(k,t,l,m)=>l.length?[E('h3',{},t+', '+pl(l.length,'client')),...(ouv[k]?l:l.slice(0,m)).flatMap(rang),l.length>m?E('button',{class:'l',on(){ouv[k]=!ouv[k];rendre()}},ouv[k]?'Réduire':l.length-m>1?'Voir les '+(l.length-m)+' autres':'Voir l’autre'):null]:[];
+function rendre(){const auj=J(Date.now());if(auj-jour>=per||jour>auj)jour=auj;[...$('vp').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.j===per));
+ const tout=source.visites(),v=tout.filter(x=>!x.a),P=v.filter(x=>auj-J(x.t)<per),vus=new Set(P.map(x=>x.c)).size,an=tout.filter(x=>x.a&&auj-J(x.t)<per).length;
+ const L=Array.from({length:per},(_,i)=>{const d=auj-per+1+i;return{d,n:P.filter(x=>J(x.t)===d).length}}),mx=Math.max(1,...L.map(x=>x.n));
+ const lib=d=>{const x=new Date(d*864e5);return d===auj?'Aujourd’hui':new Date(x.getUTCFullYear(),x.getUTCMonth(),x.getUTCDate()).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase())};
+ const bar=L.map((x,i)=>{const u=new Date(x.d*864e5),der=i===per-1,c=per===7?(der?'Auj.':JR[u.getUTCDay()]):der?'Auj.':(per-1-i)%7===0?u.getUTCDate()+'/'+(u.getUTCMonth()+1):'';return E('button',{'aria-pressed':x.d===jour,'aria-label':lib(x.d)+' : '+pl(x.n,'visite'),on(){jour=x.d;rendre()}},E('i',{},(per===7||x.d===jour)&&x.n?String(x.n):''),E('b',{css:'height:'+(x.n?Math.max(3,x.n/mx*94):0)+'px'}),E('span',{},c))});
+ const duJ=tout.filter(x=>J(x.t)===jour).sort((a,b)=>b.t-a.t),nj=duJ.filter(x=>!x.a).length;
+ const m=new Map();for(const x of v)if(!(m.get(x.c)>x.t))m.set(x.c,x.t);const T=source.clients.map(c=>({...c,n:m.has(c.c)?auj-J(m.get(c.c)):null})),A=T.filter(c=>c.n>=SEUILS[2][0]),nw={};T.forEach(c=>nw[c.w]=(nw[c.w]||0)+(c.n>=15?1:0));
+ const F=c=>!wil||c.w===wil,puce=(w,t)=>E('button',{'aria-pressed':wil===w,on(){wil=w;rendre()}},t),old=$('vc').querySelector('.ch'),sx=old?old.scrollLeft:0,f=A.filter(F).sort((a,b)=>b.n-a.n);
+ $('vc').replaceChildren(...[E('div',{class:'t'},E('div',{},E('b',{},nb(P.length)),E('span',{},P.length>1?'visites':'visite')),E('div',{},E('b',{},String(vus)),E('span',{},(vus>1?'clients vus':'client vu')+' sur '+source.clients.length))),an?E('p',{class:'vide'},pl(an,'visite')+(an>1?' annulées':' annulée')+' par Fouzi'):null,
+ ...(per>1?[E('h2',{},'Visites par jour'),E('div',{class:'g'},...bar)]:[]),
+ E('h2',{},lib(jour)+' : '+pl(nj,'visite')),...(duJ.length?duJ.map(x=>E('div',{class:'r'},texte(par(x.c),x.a),x.a?E('small',{},'annulée'):null,E('em',{class:x.a?'ba':''},H(x.t)))):[E('p',{class:'vide'},'Aucune visite ce jour-là.')]),
+ E('h2',{},pl(A.length,'client')+' à revoir'),E('div',{class:'ch'},puce('','Tous '+A.length),...Object.entries(nw).sort((a,b)=>b[1]-a[1]).map(([w,n])=>puce(w,w+' '+n))),
+ ...SEUILS.flatMap((s,i)=>groupe('s'+i,s[2],f.filter(c=>c.n>=s[0]&&(i===0||c.n<SEUILS[i-1][0])),3)),f.length?null:E('p',{class:'vide'},'Aucun client en retard ici.'),...groupe('j','Pas encore visités',T.filter(c=>c.n==null&&F(c)),2)].filter(Boolean));
+ const ch=$('vc').querySelector('.ch');ch.scrollLeft=sx}
+$('vp').onclick=e=>{const b=e.target.closest('[data-j]');if(b){per=+b.dataset.j;jour=0;rendre()}};
+$('vs').onclick=()=>{const a=J(Date.now()),l=source.clients.filter(c=>!source.visites().some(x=>!x.a&&x.c===c.c&&J(x.t)===a));if(l.length)source.ajouter(l[Math.floor(Math.random()*l.length)].c);jour=0;rendre();scrollTo(0,0)};
+$('vz').onclick=()=>{source.raz();per=7;jour=0;wil=fiche='';ouv={};rendre();scrollTo(0,0)};
+return{rendre}})();
+$('on').onclick=e=>{const o=e.target.dataset.o;if(!o)return;for(const b of $('on').children)b.dataset.o===o?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');$('vitr').hidden=o!=='vitr';$('vis').hidden=o!=='vis';$('maj').style.visibility=o==='vis'?'hidden':'';if(o==='vis')Visites.rendre();scrollTo(0,0)};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('vis').hidden)Visites.rendre()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){parti=Date.now();return}if(!ses||face)return;if(cle&&Date.now()-parti>60000){tour++;ouvert=false}charger()});charger();
 </script></body></html>
