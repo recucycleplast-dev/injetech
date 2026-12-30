@@ -57,13 +57,13 @@ const source=(()=>{let pro=[];const KP='inje-visites-prospects';try{const x=JSON
  return{tous:clients,total:0,get clients(){const vus=new Set(v.map(x=>x.c));return[...clients.filter(c=>vus.has(c.c)),...pro.filter(p=>!clients.some(c=>c.c===p.c)).map(p=>({c:p.c||p.n,w:p.w,nv:!p.c}))]},prospect:n=>pro.find(p=>p.n===n),nouveau(n,w){pro.push({n,w,c:null,t:Date.now(),p:1});garderP()},visites:()=>[...passe,...v],relie:()=>!!jeton,occupe:()=>!!envoi,envoyer,ajouter(c,r,w){const x={c,t:Date.now(),a:0,p:1,...(r&&r!==c?{r}:{}),...(w?{w}:{})};v.push(x);garder();return x},annuler(x,o){x.a=o?Date.now():0;if(!x.p)x.q=1;garder()},
  async activer(code){const r=await rpc('activer',{p_code:code});if(!r.jeton)return false;v=[];pro=[];garder();garderP();poser(r.jeton);return true}}})();
 // ---- Calculs ----
-const $=s=>document.querySelector(s),J=t=>{const d=new Date(t);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5},H=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),D=t=>new Date(t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
-const pl=(n,s)=>n+' '+s+(n>1?'s':''),par=c=>source.clients.find(x=>x.c===c)||source.tous.find(x=>x.c===c),bonnes=()=>source.visites().filter(v=>!v.a);
+const $=s=>document.querySelector(s),J=t=>Math.floor((+t+36e5)/864e5),une=l=>{const m=new Map();for(const x of l){const k=x.c+'|'+J(x.t),y=m.get(k);if(!y||x.t<y.t)m.set(k,x)}return[...m.values()]},H=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),D=t=>new Date(t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const pl=(n,s)=>n+' '+s+(n>1?'s':''),par=c=>source.clients.find(x=>x.c===c)||source.tous.find(x=>x.c===c),bonnes=()=>une(source.visites().filter(v=>!v.a));
 const du=t=>{const n=J(Date.now())-J(t);return n===0?'aujourd’hui':n===1?'hier':'il y a '+n+' jours'};
 function etat(){const m=new Map();for(const v of bonnes())if(!(m.get(v.c)>v.t))m.set(v.c,v.t);return source.clients.map(c=>({...c,t:m.get(c.c),n:m.has(c.c)?J(Date.now())-J(m.get(c.c)):null}))}
 const coul=n=>(SEUILS.find(s=>n>=s[0])||[])[1];
 const el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p)a==='on'?e.onclick=p.on:a==='css'?e.style.cssText=p.css:e.setAttribute(a,p[a]);e.append(...k.filter(x=>x!=null));return e};
-const jourV=()=>source.visites().filter(v=>J(v.t)===J(Date.now())).sort((a,b)=>b.t-a.t);
+const jourV=()=>[...bonnes(),...source.visites().filter(v=>v.a)].filter(v=>J(v.t)===J(Date.now())).sort((a,b)=>b.t-a.t);
 // ---- Morceaux d’écran ----
 let onglet='jour',wil='',ouverts={},fiche='',dec=0,scan=null,lien='',msg='',reseau='';
 const rang=c=>{const b=el('button',{class:'r','aria-expanded':fiche===c.c,on(){fiche=fiche===c.c?'':c.c;rendre()}},c.n!=null&&coul(c.n)?el('i',{css:'background:'+coul(c.n)}):el('i',{css:'border:2px solid #6b7bab'}),el('span',{},el('strong',{},c.c),el('small',{},c.w+(c.nv?', nouveau client':''))),el('em',{},c.n==null?'Jamais':pl(c.n,'jour')));
